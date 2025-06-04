@@ -1,0 +1,14 @@
+fileFormatVersion: 2
+guid: 86471047c92835e4fafca20478cb287d
+ShaderIncludeImporter:
+  externalObjects: {}
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
+AssetOrigin:
+  serializedVersion: 1
+  productId: 286890
+  packageName: Airplane Interior / 36+ Assets
+  packageVersion: 1.0
+  assetPath: Assets/Airplane_Interior/Shaders/MI_Wall_00.hlsl
+  uploadId: 669172

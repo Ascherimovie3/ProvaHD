@@ -1,0 +1,14 @@
+fileFormatVersion: 2
+guid: 1bd988bf8282f4f47870e9f6d34f216b
+ShaderIncludeImporter:
+  externalObjects: {}
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
+AssetOrigin:
+  serializedVersion: 1
+  productId: 286890
+  packageName: Airplane Interior / 36+ Assets
+  packageVersion: 1.0
+  assetPath: Assets/Airplane_Interior/Shaders/MI_Hospital_Props_07.hlsl
+  uploadId: 669172

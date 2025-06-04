@@ -1,0 +1,14 @@
+fileFormatVersion: 2
+guid: d8cf2803bcd05284493c298d35aa557c
+ShaderIncludeImporter:
+  externalObjects: {}
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
+AssetOrigin:
+  serializedVersion: 1
+  productId: 286890
+  packageName: Airplane Interior / 36+ Assets
+  packageVersion: 1.0
+  assetPath: Assets/Airplane_Interior/Shaders/MI_Cart.hlsl
+  uploadId: 669172

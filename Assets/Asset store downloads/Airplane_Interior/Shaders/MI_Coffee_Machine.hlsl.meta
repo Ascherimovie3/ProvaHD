@@ -1,0 +1,14 @@
+fileFormatVersion: 2
+guid: 3d2fc70429d4cc148ba7821d42b5f5d8
+ShaderIncludeImporter:
+  externalObjects: {}
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
+AssetOrigin:
+  serializedVersion: 1
+  productId: 286890
+  packageName: Airplane Interior / 36+ Assets
+  packageVersion: 1.0
+  assetPath: Assets/Airplane_Interior/Shaders/MI_Coffee_Machine.hlsl
+  uploadId: 669172

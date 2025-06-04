@@ -1,0 +1,14 @@
+fileFormatVersion: 2
+guid: abc00000000015674059724786797449
+ShaderImporter:
+  defaultTextures: []
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
+AssetOrigin:
+  serializedVersion: 1
+  productId: 286890
+  packageName: Airplane Interior / 36+ Assets
+  packageVersion: 1.0
+  assetPath: Assets/Airplane_Interior/Shaders/MI_Doorway.shader
+  uploadId: 669172

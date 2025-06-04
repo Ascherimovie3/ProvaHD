@@ -1,0 +1,14 @@
+fileFormatVersion: 2
+guid: 3febd44a99c1c2945a18425d56689c65
+ShaderIncludeImporter:
+  externalObjects: {}
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
+AssetOrigin:
+  serializedVersion: 1
+  productId: 286890
+  packageName: Airplane Interior / 36+ Assets
+  packageVersion: 1.0
+  assetPath: Assets/Airplane_Interior/Shaders/LWCOperations.hlsl
+  uploadId: 669172

@@ -1,0 +1,14 @@
+fileFormatVersion: 2
+guid: e3ba8af8f4ac34e45b4912a70ee6a5ba
+ShaderIncludeImporter:
+  externalObjects: {}
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
+AssetOrigin:
+  serializedVersion: 1
+  productId: 286890
+  packageName: Airplane Interior / 36+ Assets
+  packageVersion: 1.0
+  assetPath: Assets/Airplane_Interior/Shaders/MI_Bathroom_Sink.hlsl
+  uploadId: 669172
