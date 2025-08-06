@@ -23,8 +23,8 @@ public class SliderController : MonoBehaviour
         yield return LerpSlider(calmSlider, 0.8f, 0.4f, 10f);
         yield return new WaitForSeconds(5f);
         yield return LerpSlider(calmSlider, 0.4f, 0.0f, 10f);
-        yield return new WaitForSeconds(50f);
-        yield return LerpSlider(calmSlider, 0.0f, 0.3f, 15f);
+        yield return new WaitForSeconds(57f);
+        yield return LerpSlider(calmSlider, 0.0f, 0.1f, 20f);
     }
 
     IEnumerator AnimateFearSlider()
@@ -32,8 +32,8 @@ public class SliderController : MonoBehaviour
         yield return LerpSlider(fearSlider, 0f, 0.7f, 25f);
         yield return new WaitForSeconds(7f);
         yield return LerpSlider(fearSlider, 0.7f, 1f, 15f);
-        yield return new WaitForSeconds(40f);
-        yield return LerpSlider(fearSlider, 1f, 0.6f, 10f);
+        yield return new WaitForSeconds(30f);
+        yield return LerpSlider(fearSlider, 1f, 0.4f, 25f);
     }
 
     IEnumerator AnimateAngerSlider()
@@ -41,9 +41,9 @@ public class SliderController : MonoBehaviour
         yield return new WaitForSeconds(10f);
         yield return LerpSlider(angerSlider, 0f, 0.1f, 10f);
         yield return new WaitForSeconds(10f);
-        yield return LerpSlider(angerSlider, 0.5f, 0.3f, 5f);
+        yield return LerpSlider(angerSlider, 0.1f, 0.3f, 5f);
         yield return new WaitForSeconds(40f);
-        yield return LerpSlider(angerSlider, 0.3f, 0.2f, 10f);
+        yield return LerpSlider(angerSlider, 0.3f, 0.2f, 20f);
     }
 
 

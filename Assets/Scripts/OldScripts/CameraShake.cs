@@ -90,7 +90,7 @@ public class CameraShake : MonoBehaviour
     {
         yield return new WaitForSeconds(delay);
         Debug.Log("Interruzione graduale dello shake...");
-        StartCoroutine(GraduallyStopShake(7f)); // tempo di fade-out dello shake
+        StartCoroutine(GraduallyStopShake(15f)); // tempo di fade-out dello shake
     }
 
     private IEnumerator GraduallyStopShake(float duration)

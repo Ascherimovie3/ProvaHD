@@ -177,7 +177,7 @@ public class ExposureHandler : MonoBehaviour
             Debug.Log("CheeringSound portato al volume finale.");
 
             // ⏳ Attendi 7 secondi prima del fade-out
-            yield return new WaitForSeconds(7f);
+            yield return new WaitForSeconds(5.0f);
 
             // 🔇 Avvia fade-out
             float fadeOutDuration = 5.0f;

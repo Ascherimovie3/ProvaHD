@@ -125,11 +125,18 @@ public class DoorMovement : MonoBehaviour
     private IEnumerator ReturnMasksThenClose()
     {
         Debug.Log("Rientro mascherine tra 5 secondi...");
-        yield return new WaitForSeconds(5f);
+        yield return new WaitForSeconds(7f);
 
         Debug.Log("Rientro mascherine iniziato.");
-        float duration = 3.0f;    //1.5 prima
+        float duration = 1.5f;    //1.5 prima
         float elapsed = 0f;
+
+        Vector3[] currentMaskPositions = new Vector3[masks.Length];
+        for (int i = 0; i < masks.Length; i++)
+        {
+            if (masks[i] != null)
+                currentMaskPositions[i] = masks[i].transform.position;
+        }
 
         while (elapsed < duration)
         {
@@ -138,7 +145,7 @@ public class DoorMovement : MonoBehaviour
                 if (masks[i] != null)
                 {
                     masks[i].transform.position = Vector3.Lerp(
-                        masks[i].transform.position,
+                        currentMaskPositions[i],
                         startMaskPositions[i],
                         elapsed / duration
                     );
@@ -148,6 +155,7 @@ public class DoorMovement : MonoBehaviour
             elapsed += Time.deltaTime;
             yield return null;
         }
+
 
         Debug.Log("Mascherine rientrate. Chiusura sportello...");
         CloseDoor();
@@ -185,7 +193,4 @@ public class DoorMovement : MonoBehaviour
         transform.rotation = startRotation;
         Debug.Log("Sportello richiuso.");
     }
-
-
-
 }
