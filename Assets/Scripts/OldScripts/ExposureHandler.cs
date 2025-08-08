@@ -12,8 +12,6 @@ public class ExposureHandler : MonoBehaviour
     [SerializeField] private Volume skyAndFogVolume; // Volume globale per l'Exposure
     private Exposure exposureComponent; // Riferimento alla proprietà Exposure del Volume
 
-    private TcpListener listener;
-    public int port = 12345;
     private float targetExposure; // Valore di esposizione da raggiungere
     private bool isExposureUpdated = false; // Flag per segnalare l'aggiornamento dell'esposizione
     private bool exposureTransitionComplete = false; // Flag per segnalare il completamento della transizione
@@ -33,42 +31,6 @@ public class ExposureHandler : MonoBehaviour
         {
             Debug.LogWarning("Componente Exposure non trovato. Assicurati che il Volume abbia un override Exposure.");
             return;
-        }
-
-        // Avvia il listener socket
-        listener = new TcpListener(IPAddress.Any, port);
-        listener.Start();
-        Debug.Log($"Server avviato sulla porta {port}. In attesa di connessioni...");
-        listener.BeginAcceptTcpClient(OnClientConnect, null);
-    }
-
-    private void OnClientConnect(IAsyncResult result)
-    {
-        try
-        {
-            TcpClient client = listener.EndAcceptTcpClient(result);
-            NetworkStream stream = client.GetStream();
-            byte[] buffer = new byte[1024];
-            int byteCount = stream.Read(buffer, 0, buffer.Length);
-            string receivedMessage = Encoding.UTF8.GetString(buffer, 0, byteCount);
-
-            Debug.Log($"Messaggio ricevuto: {receivedMessage}");
-
-            // Parsing del JSON per ottenere il valore di esposizione
-            var message = JsonUtility.FromJson<ExposureMessage>(receivedMessage);
-            targetExposure = message.exposure; // Valore di esposizione ricevuto
-            isExposureUpdated = true;
-
-            // Chiudi lo stream e il client
-            stream.Close();
-            client.Close();
-
-            // Continua ad accettare connessioni
-            listener.BeginAcceptTcpClient(OnClientConnect, null);
-        }
-        catch (Exception e)
-        {
-            Debug.LogError($"Errore: {e.Message}");
         }
     }
 
@@ -119,14 +81,6 @@ public class ExposureHandler : MonoBehaviour
         OnExposureTransitionComplete += weatherHandler.StartRainRoutine;
     }
 
-    void OnDestroy()
-    {
-        if (listener != null)
-        {
-            listener.Stop();
-            Debug.Log("Server socket chiuso.");
-        }
-    }
 
     [Serializable]
     public class ExposureMessage
