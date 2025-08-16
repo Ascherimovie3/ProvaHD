@@ -1,23 +1,64 @@
 using UnityEngine;
 using WebSocketSharp.Server;
+using System.Threading;
 
 public class WebSocketControlServer : MonoBehaviour
 {
     private WebSocketServer wss;
     [SerializeField] private ExposureManager exposureManager;
+    [SerializeField] private RainManager rainManager;
+    [SerializeField] private LightningManager lightningManager;
+    [SerializeField] private TurbulenceManager turbulenceManager;
+    [SerializeField] private RumblingManager rumblingManager;
+    [SerializeField] private MasksManager masksManager;
+    [SerializeField] private VoiceManager voiceManager;
+
+    private SynchronizationContext unityContext;
 
     void Start()
     {
+        // Cattura il main thread context
+        unityContext = SynchronizationContext.Current;
+
         wss = new WebSocketServer(System.Net.IPAddress.Any, 8080);
 
         wss.AddWebSocketService<ControlBehavior>("/", behavior =>
         {
-            behavior.OnExposureReceived = exposureManager.SetExposureFromNetwork;
+            // Passa un dispatcher verso il main thread
+            behavior.PostToMainThread = action => unityContext.Post(_ => action(), null);
+
+            behavior.OnExposureReceived = exposureManager != null
+                ? (System.Action<float>)exposureManager.SetExposureFromNetwork
+                : null;
+
+            behavior.OnRainReceived = rainManager != null
+                ? (System.Action<float>)rainManager.SetRainIntensityFromNetwork
+                : null;
+
+            behavior.OnLightningToggled = lightningManager != null
+                ? (System.Action<bool>)lightningManager.SetLightningEnabledFromNetwork
+                : null;
+
+            behavior.OnTurbulenceChanged  = turbulenceManager != null
+                ? (System.Action<float>)turbulenceManager.SetTurbulenceLevelFromNetwork  
+                : null;
+
+            behavior.OnRumblingToggled = rumblingManager != null
+                ? (System.Action<bool>)rumblingManager.SetRumblingActive
+                : null;
+
+            behavior.OnMasksToggled = masksManager != null
+                ? (System.Action<bool>)masksManager.SetMasksActiveFromNetwork         
+                : null;
+
+            behavior.OnVoiceSelected = voiceManager != null 
+                ? (System.Action<string>)voiceManager.SetVoiceFromNetwork 
+                : null;
+
         });
 
-
         wss.Start();
-        Debug.Log("WebSocket server avviato su ws://localhost:8080");
+        Debug.Log("WebSocket server avviato su ws://0.0.0.0:8080");
     }
 
     void OnApplicationQuit()
