@@ -1,0 +1,14 @@
+fileFormatVersion: 2
+guid: c534c29bea288ed408ff23dc34e13cf3
+ShaderIncludeImporter:
+  externalObjects: {}
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
+AssetOrigin:
+  serializedVersion: 1
+  productId: 286890
+  packageName: Airplane Interior / 36+ Assets
+  packageVersion: 1.0
+  assetPath: Assets/Airplane_Interior/Shaders/MI_Ceiling.hlsl
+  uploadId: 669172

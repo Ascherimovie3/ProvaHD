@@ -1,0 +1,14 @@
+fileFormatVersion: 2
+guid: c78c6b57be83cac448c8ec00b572df67
+ShaderIncludeImporter:
+  externalObjects: {}
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
+AssetOrigin:
+  serializedVersion: 1
+  productId: 286890
+  packageName: Airplane Interior / 36+ Assets
+  packageVersion: 1.0
+  assetPath: Assets/Airplane_Interior/Shaders/MI_Schoolhallway_5.hlsl
+  uploadId: 669172

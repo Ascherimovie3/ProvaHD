@@ -1,0 +1,14 @@
+fileFormatVersion: 2
+guid: cacf3a67131f75f438eef44196b8b7b9
+ShaderIncludeImporter:
+  externalObjects: {}
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
+AssetOrigin:
+  serializedVersion: 1
+  productId: 286890
+  packageName: Airplane Interior / 36+ Assets
+  packageVersion: 1.0
+  assetPath: Assets/Airplane_Interior/Shaders/MI_Book_00.hlsl
+  uploadId: 669172

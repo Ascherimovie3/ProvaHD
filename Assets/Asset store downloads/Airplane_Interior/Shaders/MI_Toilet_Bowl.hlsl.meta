@@ -1,0 +1,14 @@
+fileFormatVersion: 2
+guid: d4a67bb61bc3539498616da12aa62532
+ShaderIncludeImporter:
+  externalObjects: {}
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
+AssetOrigin:
+  serializedVersion: 1
+  productId: 286890
+  packageName: Airplane Interior / 36+ Assets
+  packageVersion: 1.0
+  assetPath: Assets/Airplane_Interior/Shaders/MI_Toilet_Bowl.hlsl
+  uploadId: 669172

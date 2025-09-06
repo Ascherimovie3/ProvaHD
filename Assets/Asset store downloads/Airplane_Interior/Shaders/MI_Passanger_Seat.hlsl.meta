@@ -1,0 +1,14 @@
+fileFormatVersion: 2
+guid: 1ac224616e0129d49b3b6c04ab5589a6
+ShaderIncludeImporter:
+  externalObjects: {}
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
+AssetOrigin:
+  serializedVersion: 1
+  productId: 286890
+  packageName: Airplane Interior / 36+ Assets
+  packageVersion: 1.0
+  assetPath: Assets/Airplane_Interior/Shaders/MI_Passanger_Seat.hlsl
+  uploadId: 669172

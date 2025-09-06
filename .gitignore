@@ -1,0 +1,61 @@
+# --- Unity (cache e build) ---
+[Ll]ibrary/
+[Tt]emp/
+[Oo]bj/
+[Bb]uild/
+[Bb]uilds/
+[Ll]ogs/
+[Uu]ser[Ss]ettings/
+[Mm]emoryCaptures/
+[Rr]ecordings/
+CrashReports/
+
+# Addressables (cache/build)
+Library/com.unity.addressables/
+Assets/AddressableAssetsData/*/addressables_content_state.bin
+
+# --- IDE / progetti generati ---
+*.csproj
+*.unityproj
+*.sln
+*.suo
+*.tmp
+*.user
+*.userprefs
+*.pidb
+*.booproj
+*.svd
+*.pdb
+*.mdb
+*.opendb
+*.VC.db
+
+# Rider / VS / VS Code
+.idea/
+.vs/
+*.DotSettings.user
+.vscode/
+
+# --- OS ---
+.DS_Store
+Thumbs.db
+
+# --- Export / build artefacts ---
+*.apk
+*.aab
+*.ipa
+*.app
+*.xcworkspace/
+*.xcuserdata/
+*.xcodeproj/
+DerivedData/
+.gradle/
+ExportedProject/
+
+# --- Log/trace extra ---
+*.log
+*.stacktrace
+*.dmp
+
+# NON ignorare i .meta!
+!*.meta

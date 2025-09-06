@@ -1,0 +1,14 @@
+fileFormatVersion: 2
+guid: 9ccc880caa9303948850767adec38c92
+ShaderIncludeImporter:
+  externalObjects: {}
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
+AssetOrigin:
+  serializedVersion: 1
+  productId: 286890
+  packageName: Airplane Interior / 36+ Assets
+  packageVersion: 1.0
+  assetPath: Assets/Airplane_Interior/Shaders/MI_Emissive.hlsl
+  uploadId: 669172

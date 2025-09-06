@@ -1,0 +1,18 @@
+fileFormatVersion: 2
+guid: b3795b9ee1a854a40a615f2350a6d5d4
+MonoImporter:
+  externalObjects: {}
+  serializedVersion: 2
+  defaultReferences: []
+  executionOrder: 0
+  icon: {instanceID: 0}
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
+AssetOrigin:
+  serializedVersion: 1
+  productId: 286890
+  packageName: Airplane Interior / 36+ Assets
+  packageVersion: 1.0
+  assetPath: Assets/Airplane_Interior/Scripts/TreeInstanceComponent.cs
+  uploadId: 669172

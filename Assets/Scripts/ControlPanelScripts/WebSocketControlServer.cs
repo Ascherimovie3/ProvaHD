@@ -20,7 +20,8 @@ public class WebSocketControlServer : MonoBehaviour
         // Cattura il main thread context
         unityContext = SynchronizationContext.Current;
 
-        wss = new WebSocketServer(System.Net.IPAddress.Any, 8080);
+        //wss = new WebSocketServer(System.Net.IPAddress.Any, 8080);
+        wss = new WebSocketServer(System.Net.IPAddress.Loopback, 8080);
 
         wss.AddWebSocketService<ControlBehavior>("/", behavior =>
         {

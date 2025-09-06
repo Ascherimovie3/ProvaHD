@@ -1,0 +1,14 @@
+fileFormatVersion: 2
+guid: ed800dfa0f64a4447a7bee9a748360bd
+ShaderIncludeImporter:
+  externalObjects: {}
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
+AssetOrigin:
+  serializedVersion: 1
+  productId: 286890
+  packageName: Airplane Interior / 36+ Assets
+  packageVersion: 1.0
+  assetPath: Assets/Airplane_Interior/Shaders/MI_Tissue_Box.hlsl
+  uploadId: 669172
