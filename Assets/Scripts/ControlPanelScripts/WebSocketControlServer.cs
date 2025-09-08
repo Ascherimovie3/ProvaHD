@@ -12,6 +12,7 @@ public class WebSocketControlServer : MonoBehaviour
     [SerializeField] private RumblingManager rumblingManager;
     [SerializeField] private MasksManager masksManager;
     [SerializeField] private VoiceManager voiceManager;
+    [SerializeField] private FlashManager flashManager;
 
     private SynchronizationContext unityContext;
 
@@ -54,6 +55,10 @@ public class WebSocketControlServer : MonoBehaviour
 
             behavior.OnVoiceSelected = voiceManager != null 
                 ? (System.Action<string>)voiceManager.SetVoiceFromNetwork 
+                : null;
+
+            behavior.OnFlashToggled = flashManager != null
+                ? (System.Action<bool>)flashManager.SetFlashEnabledFromNetwork
                 : null;
 
         });

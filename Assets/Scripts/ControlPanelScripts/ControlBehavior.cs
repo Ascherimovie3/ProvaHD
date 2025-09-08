@@ -22,6 +22,7 @@ public class ControlBehavior : WebSocketBehavior
     public Action<bool> OnRumblingToggled;
     public Action<bool>  OnMasksToggled;
     public Action<string> OnVoiceSelected;
+    public Action<bool>  OnFlashToggled;
 
     // Nuovo: dispatcher verso il main thread
     public Action<Action> PostToMainThread;
@@ -57,11 +58,11 @@ public class ControlBehavior : WebSocketBehavior
                 }
                 break;
 
-            case "lightning":
-                if (TryParseBoolFlexible(value, out bool onOff)
-                    && OnLightningToggled != null && PostToMainThread != null)
+            case "flash":
+                if (TryParseBoolFlexible(value, out bool flashOn)
+                    && flashOn && OnFlashToggled != null && PostToMainThread != null)
                 {
-                    PostToMainThread(() => OnLightningToggled(onOff));
+                    PostToMainThread(() => OnFlashToggled(true)); // ignora eventuali false
                 }
                 break;
 

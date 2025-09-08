@@ -21,7 +21,12 @@ public class VoiceManager : MonoBehaviour
     [Tooltip("Durata del fade-in di worried (secondi).")]
     [SerializeField] private float worriedFadeInSeconds = 2f;
 
+    [Header("Fade-Out (dissolvenza quando disattivi)")]
+    [SerializeField] private float worriedFadeOutSeconds = 1.2f;
+    [SerializeField] private float panicFadeOutSeconds   = 1.0f;
+
     private Coroutine worriedFadeCoroutine;
+    private Coroutine panicFadeCoroutine;
 
     void Start()
     {
@@ -42,10 +47,9 @@ public class VoiceManager : MonoBehaviour
         switch (voiceValue.ToLowerInvariant())
         {
             case "calm":
-                // Selezionare calm = rimuovere eventuali extra (worried/panic),
-                // lasciando cabinBackground attivo.
-                StopExtraVoicesImmediate();
-                Debug.Log("VoiceManager: CALM → extra OFF, background ON.");
+                // In modalità CALM dissolvi via worried/panic invece di stop immediato
+                StopExtraVoicesSmooth();
+                Debug.Log("VoiceManager: CALM → extra fade-out, background ON.");
                 break;
 
             case "worried":
@@ -100,24 +104,50 @@ public class VoiceManager : MonoBehaviour
 
         if (!panicVoice.isPlaying)
             panicVoice.Play();
-        // qui niente fade richiesto; se lo vuoi, posso aggiungerlo simile a worried
+        // Se vuoi anche il fade-in per panic, posso aggiungerlo come per worried.
+    }
+
+    // --- NUOVO: stop morbido con fade-out ---
+    private void StopExtraVoicesSmooth()
+    {
+        // WORRIED → fade-out a 0 e Stop()
+        if (worriedVoice)
+        {
+            if (worriedFadeCoroutine != null)
+                StopCoroutine(worriedFadeCoroutine);
+
+            worriedFadeCoroutine = StartCoroutine(FadeOutAndStop(
+                worriedVoice, worriedFadeOutSeconds,
+                onComplete: () => { worriedFadeCoroutine = null; worriedVoice.volume = 0f; }
+            ));
+        }
+
+        // PANIC → fade-out a 0 e Stop()
+        if (panicVoice)
+        {
+            if (panicFadeCoroutine != null)
+                StopCoroutine(panicFadeCoroutine);
+
+            panicFadeCoroutine = StartCoroutine(FadeOutAndStop(
+                panicVoice, panicFadeOutSeconds,
+                onComplete: () => { panicFadeCoroutine = null; panicVoice.volume = 0f; }
+            ));
+        }
     }
 
     private void StopExtraVoicesImmediate()
     {
-        // Ferma worried e panic immediatamente; resetta worried al volume 0 per un prossimo fade pulito
+        // (tenuto qui se mai ti servisse lo stop secco)
         if (worriedFadeCoroutine != null)
         {
             StopCoroutine(worriedFadeCoroutine);
             worriedFadeCoroutine = null;
         }
-
         if (worriedVoice)
         {
             if (worriedVoice.isPlaying) worriedVoice.Stop();
-            worriedVoice.volume = 0f; // così il prossimo fade parte da zero
+            worriedVoice.volume = 0f;
         }
-
         if (panicVoice && panicVoice.isPlaying)
             panicVoice.Stop();
     }
@@ -146,5 +176,35 @@ public class VoiceManager : MonoBehaviour
 
         src.volume = endVol;
         worriedFadeCoroutine = null;
+    }
+
+    // --- NUOVO: Fade-out generico e Stop() ---
+    private IEnumerator FadeOutAndStop(AudioSource src, float duration, System.Action onComplete = null)
+    {
+        if (!src) yield break;
+
+        float startVol = src.volume;
+        float t = 0f;
+        duration = Mathf.Max(0.0001f, duration);
+
+        // Se non sta suonando non serve nulla
+        if (!src.isPlaying)
+        {
+            src.volume = 0f;
+            onComplete?.Invoke();
+            yield break;
+        }
+
+        while (t < duration)
+        {
+            t += Time.deltaTime;
+            float k = Mathf.Clamp01(t / duration);
+            src.volume = Mathf.Lerp(startVol, 0f, k);
+            yield return null;
+        }
+
+        src.volume = 0f;
+        src.Stop();
+        onComplete?.Invoke();
     }
 }

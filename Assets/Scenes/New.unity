@@ -1740,6 +1740,7 @@ GameObject:
   m_Component:
   - component: {fileID: 102570563}
   - component: {fileID: 102570562}
+  - component: {fileID: 102570564}
   m_Layer: 0
   m_Name: FlashManager
   m_TagString: Untagged
@@ -1776,6 +1777,22 @@ Transform:
   m_Children: []
   m_Father: {fileID: 1787622981}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &102570564
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 102570561}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 8ce336bc118dcc948b2fc1cc7bf32a35, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  skyAndFogVolume: {fileID: 1006838906}
+  flashSound: {fileID: 1642254582}
+  flashDuration: 0.5
+  flashValue: 5
 --- !u!4 &105177439 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 1030977659, guid: abc00000000014876908305582846104, type: 3}
@@ -4102,9 +4119,12 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   rainParticleSystem: {fileID: 1571332860}
   rainAudioSource: {fileID: 1571332859}
+  lightningManager: {fileID: 1014605119}
   maxRateOverTime: 20000
   maxRainVolume: 0.018
   transitionDuration: 1
+  lightningRainThreshold: 10000
+  lightningOffHysteresis: 9500
 --- !u!4 &260327635 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 1030978656, guid: abc00000000018051512314480464401, type: 3}
@@ -17883,6 +17903,7 @@ MonoBehaviour:
   emissionStartIntensity: 5
   emissionTargetIntensity: 5000
   seatbeltDelaySeconds: 5
+  runSeatbeltOnlyOnce: 1
 --- !u!4 &1016905526 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 1030979291, guid: abc00000000016905603787545814980, type: 3}
@@ -26801,6 +26822,7 @@ MonoBehaviour:
   rumblingManager: {fileID: 1362380266}
   masksManager: {fileID: 464745572}
   voiceManager: {fileID: 2117126038}
+  flashManager: {fileID: 102570564}
 --- !u!4 &1520223518 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 1030978861, guid: abc00000000014312392237194260807, type: 3}
@@ -37966,7 +37988,9 @@ MonoBehaviour:
   autoStartBackground: 0
   loopExtraVoices: 1
   worriedTargetVolume: 0.3
-  worriedFadeInSeconds: 2
+  worriedFadeInSeconds: 10
+  worriedFadeOutSeconds: 1.2
+  panicFadeOutSeconds: 1
 --- !u!1001 &2117239082
 PrefabInstance:
   m_ObjectHideFlags: 0

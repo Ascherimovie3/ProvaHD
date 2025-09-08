@@ -16,29 +16,28 @@ public class LightningManager : MonoBehaviour
     [Header("Seatbelt Routine")]
     [SerializeField] private float seatbeltDelaySeconds = 5f;
 
+    [Header("Seatbelt: esegui una sola volta")]
+    [SerializeField] private bool runSeatbeltOnlyOnce = true;   // <- configurabile da Inspector
+    private bool seatbeltHasRun = false;                        // <- booleano richiesto
+
     private Coroutine seatbeltRoutine;
     private float[] initialEmissionIntensities;
 
     void Awake()
     {
-        // Cache intensità iniziali (se i materiali hanno già un’emissione diversa dall’impostazione “start”)
         if (emissiveMaterials != null && emissiveMaterials.Length > 0)
         {
             initialEmissionIntensities = new float[emissiveMaterials.Length];
             for (int i = 0; i < emissiveMaterials.Length; i++)
-            {
                 initialEmissionIntensities[i] = ReadEmissionMultiplier(emissiveMaterials[i], fallback: emissionStartIntensity);
-            }
         }
 
-        // All’avvio fulmini spenti (se non diversamente desiderato)
         if (lightningParent) lightningParent.SetActive(false);
-        // Porta i materiali allo “start”
         ApplyEmissionToAll(emissionStartIntensity);
     }
 
     /// <summary>
-    /// Chiamato dal WebSocket quando arriva il toggle dall’app.
+    /// Chiamato dal RainManager o dal network.
     /// </summary>
     public void SetLightningEnabledFromNetwork(bool enabled)
     {
@@ -46,51 +45,34 @@ public class LightningManager : MonoBehaviour
 
         if (enabled)
         {
-            // Accendi fulmini
             if (lightningParent) lightningParent.SetActive(true);
 
-            // Avvia (o riavvia) la SeatbeltRoutine
-            if (seatbeltRoutine != null) StopCoroutine(seatbeltRoutine);
-            seatbeltRoutine = StartCoroutine(SeatbeltRoutine());
+            // Avvia la routine una sola volta se richiesto
+            if (!(runSeatbeltOnlyOnce && seatbeltHasRun))
+            {
+                if (seatbeltRoutine != null) StopCoroutine(seatbeltRoutine);
+                seatbeltRoutine = StartCoroutine(SeatbeltRoutine());
+                seatbeltHasRun = true;
+            }
         }
         else
         {
-            // Spegni fulmini
             if (lightningParent) lightningParent.SetActive(false);
 
-            /* Decidiamo poi quando disattivare la seatbelt routine
-            // Ferma routine e ripristina emissione “start” (o valori iniziali)
-            if (seatbeltRoutine != null)
-            {
-                StopCoroutine(seatbeltRoutine);
-                seatbeltRoutine = null;
-            }
-
-            // Ripristina emissione ad un valore basso/iniziale
-            if (initialEmissionIntensities != null && initialEmissionIntensities.Length == emissiveMaterials.Length)
-            {
-                for (int i = 0; i < emissiveMaterials.Length; i++)
-                {
-                    ApplyEmission(emissiveMaterials[i], initialEmissionIntensities[i]);
-                }
-            }
-            else
-            {
-                ApplyEmissionToAll(emissionStartIntensity);
-            }*/
+            // se vuoi, qui potresti fermare una routine in corso senza resettare il flag:
+            // if (seatbeltRoutine != null) { StopCoroutine(seatbeltRoutine); seatbeltRoutine = null; }
+            // Non ripristiniamo l’emissione per mantenere lo stato visivo, come nel tuo commento originale.
         }
     }
 
     private IEnumerator SeatbeltRoutine()
     {
-        // Attesa prima dell’effetto
         yield return new WaitForSeconds(seatbeltDelaySeconds);
 
         Debug.Log("[LightningManager] SeatbeltRoutine: cambio emissione + suoni");
 
         if (seatbeltSound) seatbeltSound.Play();
 
-        // “Accendi” i materiali
         ApplyEmissionToAll(emissionTargetIntensity);
 
         if (seatbeltFastenSound) seatbeltFastenSound.Play();
@@ -101,25 +83,19 @@ public class LightningManager : MonoBehaviour
     private void ApplyEmissionToAll(float intensity)
     {
         if (emissiveMaterials == null) return;
-        foreach (var mat in emissiveMaterials)
-        {
-            ApplyEmission(mat, intensity);
-        }
+        foreach (var mat in emissiveMaterials) ApplyEmission(mat, intensity);
     }
 
     private void ApplyEmission(Material mat, float intensity)
     {
         if (!mat) return;
 
-        // In HDRP l’emissione usa spesso "_EmissiveColor" (Color * intensity).
-        // Abilita emissione e imposta color bianco * intensity.
         if (mat.HasProperty("_EmissiveColor"))
         {
             mat.EnableKeyword("_EMISSION");
             var color = Color.white * intensity;
             mat.SetColor("_EmissiveColor", color);
 
-            // In HDRP di solito è utile:
             if (mat.HasProperty("_EmissiveExposureWeight"))
                 mat.SetFloat("_EmissiveExposureWeight", 1.0f);
         }
@@ -130,9 +106,8 @@ public class LightningManager : MonoBehaviour
         if (!mat) return fallback;
         if (mat.HasProperty("_EmissiveColor"))
         {
-            // Se già impostato, recupera l’intensità approssimandola al canale R (colore bianco => R=G=B)
             Color c = mat.GetColor("_EmissiveColor");
-            return c.maxColorComponent; // ok per “white * intensity”
+            return c.maxColorComponent;
         }
         return fallback;
     }
