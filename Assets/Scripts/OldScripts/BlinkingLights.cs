@@ -34,6 +34,7 @@ public class RandomBlinkingLights : MonoBehaviour
 
     public void StartBlinkingLights()
     {
+        Debug.Log("Blinking attivato.");
         if (!isBlinking)
         {
             isBlinking = true;
