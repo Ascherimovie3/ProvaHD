@@ -19,7 +19,7 @@ public class MasksManager : MonoBehaviour
     [SerializeField] private string whiteSmokeObjectName = "WhiteSmoke";
 
     [Tooltip("Particelle al secondo a regime.")]
-    [SerializeField, Min(0f)] private float targetRate = 18f;
+    [SerializeField, Min(0f)] private float targetRate = 30f;
 
     [Tooltip("Secondi per salire a regime.")]
     [SerializeField, Min(0f)] private float rampUpTime = 1.2f;

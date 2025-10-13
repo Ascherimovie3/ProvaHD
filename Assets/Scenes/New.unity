@@ -8381,7 +8381,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 0
+  m_IsActive: 1
 --- !u!199 &450756071
 ParticleSystemRenderer:
   serializedVersion: 6
@@ -8467,7 +8467,7 @@ ParticleSystem:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 450756070}
   serializedVersion: 8
-  lengthInSec: 10
+  lengthInSec: 5
   simulationSpeed: 0.1
   stopAction: 0
   cullingMode: 0
@@ -8594,8 +8594,8 @@ ParticleSystem:
         m_RotationOrder: 4
     startSpeed:
       serializedVersion: 2
-      minMaxState: 0
-      scalar: 0.5
+      minMaxState: 3
+      scalar: 0.1
       minScalar: 0
       maxCurve:
         serializedVersion: 2
@@ -8649,7 +8649,7 @@ ParticleSystem:
       serializedVersion: 2
       minMaxState: 0
       minColor: {r: 1, g: 1, b: 1, a: 1}
-      maxColor: {r: 1, g: 1, b: 1, a: 0.2901961}
+      maxColor: {r: 1, g: 1, b: 1, a: 0.5137255}
       maxGradient:
         serializedVersion: 2
         key0: {r: 1, g: 1, b: 1, a: 1}
@@ -9030,7 +9030,7 @@ ParticleSystem:
         m_RotationOrder: 4
     randomizeRotationDirection: 0
     gravitySource: 0
-    maxNumParticles: 10000
+    maxNumParticles: 3000
     customEmitterVelocity: {x: 0, y: 0, z: 0}
     size3D: 1
     rotation3D: 0
@@ -9090,7 +9090,7 @@ ParticleSystem:
   ShapeModule:
     serializedVersion: 6
     enabled: 1
-    type: 4
+    type: 5
     angle: 25
     length: 5
     boxThickness: {x: 0, y: 0, z: 0}
@@ -9098,7 +9098,7 @@ ParticleSystem:
     donutRadius: 0.2
     m_Position: {x: 0, y: 0, z: 0}
     m_Rotation: {x: 0, y: 0, z: 0}
-    m_Scale: {x: 1, y: 1, z: 1}
+    m_Scale: {x: 2.5, y: 3, z: 1}
     placementMode: 0
     m_MeshMaterialIndex: 0
     m_MeshNormalOffset: 0
@@ -9173,7 +9173,7 @@ ParticleSystem:
     m_TextureColorAffectsParticles: 1
     m_TextureAlphaAffectsParticles: 1
     m_TextureBilinearFiltering: 0
-    randomDirectionAmount: 0
+    randomDirectionAmount: 1
     sphericalDirectionAmount: 0
     randomPositionAmount: 0
     radius:
@@ -9296,7 +9296,7 @@ ParticleSystem:
     rateOverTime:
       serializedVersion: 2
       minMaxState: 0
-      scalar: 50
+      scalar: 30
       minScalar: 10
       maxCurve:
         serializedVersion: 2
@@ -9729,15 +9729,15 @@ ParticleSystem:
     enabled: 1
     gradient:
       serializedVersion: 2
-      minMaxState: 3
+      minMaxState: 1
       minColor: {r: 1, g: 1, b: 1, a: 1}
       maxColor: {r: 1, g: 1, b: 1, a: 1}
       maxGradient:
         serializedVersion: 2
-        key0: {r: 1, g: 1, b: 1, a: 1}
-        key1: {r: 1, g: 1, b: 1, a: 1}
-        key2: {r: 0, g: 0, b: 0, a: 0}
-        key3: {r: 0, g: 0, b: 0, a: 0}
+        key0: {r: 1, g: 1, b: 1, a: 0}
+        key1: {r: 1, g: 1, b: 1, a: 0.627451}
+        key2: {r: 0, g: 0, b: 0, a: 0.627451}
+        key3: {r: 0, g: 0, b: 0, a: 0.16470587}
         key4: {r: 0, g: 0, b: 0, a: 0}
         key5: {r: 0, g: 0, b: 0, a: 0}
         key6: {r: 0, g: 0, b: 0, a: 0}
@@ -9751,17 +9751,17 @@ ParticleSystem:
         ctime6: 0
         ctime7: 0
         atime0: 0
-        atime1: 65535
-        atime2: 0
-        atime3: 0
+        atime1: 23361
+        atime2: 42328
+        atime3: 65535
         atime4: 0
         atime5: 0
         atime6: 0
         atime7: 0
         m_Mode: 0
-        m_ColorSpace: -1
+        m_ColorSpace: 0
         m_NumColorKeys: 2
-        m_NumAlphaKeys: 2
+        m_NumAlphaKeys: 4
       minGradient:
         serializedVersion: 2
         key0: {r: 0.23529413, g: 0.23529413, b: 0.23529413, a: 1}
@@ -13192,7 +13192,7 @@ Transform:
   m_GameObject: {fileID: 450756070}
   serializedVersion: 2
   m_LocalRotation: {x: -0.70794386, y: -0, z: -0, w: -0.7062688}
-  m_LocalPosition: {x: 1.23, y: 1.73, z: -6.84}
+  m_LocalPosition: {x: 0.7, y: 1.27, z: -6.84}
   m_LocalScale: {x: 3.0403981, y: 4.5319138, z: 1.9122}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -13433,7 +13433,7 @@ MonoBehaviour:
   whiteSmokeGO: {fileID: 450756070}
   autoFindWhiteSmokeByName: 1
   whiteSmokeObjectName: WhiteSmoke
-  targetRate: 18
+  targetRate: 30
   rampUpTime: 1.2
   rampDownTime: 0.8
   rampCurve:
@@ -14665,6 +14665,14 @@ MonoBehaviour:
   autoFindBlinkingLights: 1
   blinkStartThreshold: 0.005
   blinkStopThreshold: 0.004
+  wingPivots:
+  - {fileID: 1251247203}
+  localSwingAxis: {x: 0, y: 0, z: 1}
+  maxSwingAngleDeg: 6
+  baseSwingHz: 3
+  extraSwingHzAtMax: 3.5
+  swingJitterFraction: 0.2
+  wingDamping: 12
 --- !u!4 &551957076 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 1030979353, guid: abc00000000009880476694615125464, type: 3}
@@ -15116,7 +15124,6 @@ Transform:
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
-  - {fileID: 1528179016}
   - {fileID: 336605748}
   - {fileID: 2075072929}
   - {fileID: 435740184}
@@ -15126,6 +15133,7 @@ Transform:
   - {fileID: 591914140}
   - {fileID: 552908155}
   - {fileID: 998185874}
+  - {fileID: 1251247203}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &582858000
@@ -25857,7 +25865,7 @@ PrefabInstance:
   serializedVersion: 2
   m_Modification:
     serializedVersion: 3
-    m_TransformParent: {fileID: 582493815}
+    m_TransformParent: {fileID: 1251247203}
     m_Modifications:
     - target: {fileID: -8679921383154817045, guid: a45abdd51a75b864eb2449e262e63c86, type: 3}
       propertyPath: m_LocalScale.x
@@ -25873,15 +25881,15 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: a45abdd51a75b864eb2449e262e63c86, type: 3}
       propertyPath: m_LocalPosition.x
-      value: 3.69
+      value: -0.9699998
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: a45abdd51a75b864eb2449e262e63c86, type: 3}
       propertyPath: m_LocalPosition.y
-      value: 1.4642
+      value: 0.46420002
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: a45abdd51a75b864eb2449e262e63c86, type: 3}
       propertyPath: m_LocalPosition.z
-      value: -2.75
+      value: 0.8599999
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: a45abdd51a75b864eb2449e262e63c86, type: 3}
       propertyPath: m_LocalRotation.w
@@ -25913,7 +25921,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 919132149155446097, guid: a45abdd51a75b864eb2449e262e63c86, type: 3}
       propertyPath: m_Name
-      value: ala+motore
+      value: wing+engine
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -26612,6 +26620,38 @@ Transform:
   m_CorrespondingSourceObject: {fileID: 1030978656, guid: abc00000000018051512314480464401, type: 3}
   m_PrefabInstance: {fileID: 325016540}
   m_PrefabAsset: {fileID: 0}
+--- !u!1 &1251247202
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1251247203}
+  m_Layer: 0
+  m_Name: WingPivot
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &1251247203
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1251247202}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 4.66, y: 1, z: -3.61}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children:
+  - {fileID: 1528179016}
+  m_Father: {fileID: 582493815}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!4 &1252050592 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 1030977636, guid: abc00000000018113684756358894504, type: 3}
