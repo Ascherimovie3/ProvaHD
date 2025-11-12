@@ -1,61 +1,53 @@
-using System.Collections;
 using UnityEngine;
 using UnityEngine.UI;
 
-public class SliderController : MonoBehaviour
+public class EmotionsController : MonoBehaviour
 {
     public Slider calmSlider;
     public Slider fearSlider;
     public Slider angerSlider;
 
-    void Start()
+    [Range(0f, 1f)] public float lerpSpeed = 1f;
+
+    private float _targetCalm;
+    private float _targetFear;
+    private float _targetAnger;
+
+    void Awake()
     {
-        calmSlider.value = 0.8f;
-        fearSlider.value = 0f;
-        angerSlider.value = 0f;
-        StartCoroutine(AnimatecalmSlider());
-        StartCoroutine(AnimateFearSlider());
-        StartCoroutine(AnimateAngerSlider());
+        _targetCalm  = calmSlider ? calmSlider.value  : 0f;
+        _targetFear  = fearSlider ? fearSlider.value  : 0f;
+        _targetAnger = angerSlider ? angerSlider.value : 0f;
     }
 
-    IEnumerator AnimatecalmSlider()
+    void Update()
     {
-        yield return LerpSlider(calmSlider, 0.8f, 0.4f, 10f);
-        yield return new WaitForSeconds(5f);
-        yield return LerpSlider(calmSlider, 0.4f, 0.0f, 10f);
-        yield return new WaitForSeconds(57f);
-        yield return LerpSlider(calmSlider, 0.0f, 0.1f, 20f);
+        float k = Time.deltaTime * (lerpSpeed * 10f);
+        if (lerpSpeed <= 0f) k = 1f;
+
+        if (calmSlider)  calmSlider.value  = Mathf.Lerp(calmSlider.value,  _targetCalm,  k);
+        if (fearSlider)  fearSlider.value  = Mathf.Lerp(fearSlider.value,  _targetFear,  k);
+        if (angerSlider) angerSlider.value = Mathf.Lerp(angerSlider.value, _targetAnger, k);
     }
 
-    IEnumerator AnimateFearSlider()
+    public void SetCalmFromNetwork(float v01)
     {
-        yield return LerpSlider(fearSlider, 0f, 0.7f, 25f);
-        yield return new WaitForSeconds(7f);
-        yield return LerpSlider(fearSlider, 0.7f, 1f, 15f);
-        yield return new WaitForSeconds(30f);
-        yield return LerpSlider(fearSlider, 1f, 0.4f, 25f);
+        _targetCalm = Mathf.Clamp01(v01);
+        if (lerpSpeed >= 1f && calmSlider) calmSlider.value = _targetCalm;
+        Debug.Log($"[EmotionsController] CALM -> {_targetCalm:0.000}");
     }
 
-    IEnumerator AnimateAngerSlider()
+    public void SetFearFromNetwork(float v01)
     {
-        yield return new WaitForSeconds(10f);
-        yield return LerpSlider(angerSlider, 0f, 0.1f, 10f);
-        yield return new WaitForSeconds(10f);
-        yield return LerpSlider(angerSlider, 0.1f, 0.3f, 5f);
-        yield return new WaitForSeconds(40f);
-        yield return LerpSlider(angerSlider, 0.3f, 0.2f, 20f);
+        _targetFear = Mathf.Clamp01(v01);
+        if (lerpSpeed >= 1f && fearSlider) fearSlider.value = _targetFear;
+        Debug.Log($"[EmotionsController] FEAR -> {_targetFear:0.000}");
     }
 
-
-    IEnumerator LerpSlider(Slider slider, float startValue, float endValue, float duration)
+    public void SetAngerFromNetwork(float v01)
     {
-        float elapsed = 0f;
-        while (elapsed < duration)
-        {
-            elapsed += Time.deltaTime;
-            slider.value = Mathf.Lerp(startValue, endValue, elapsed / duration);
-            yield return null;
-        }
-        slider.value = endValue;
+        _targetAnger = Mathf.Clamp01(v01);
+        if (lerpSpeed >= 1f && angerSlider) angerSlider.value = _targetAnger;
+        Debug.Log($"[EmotionsController] ANGER -> {_targetAnger:0.000}");
     }
 }

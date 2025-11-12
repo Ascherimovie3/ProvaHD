@@ -12,5 +12,7 @@ EditorBuildSettings:
     path: Assets/Scenes/New.unity
     guid: a0654b1bb2c487b4c964f155aa8ba0cd
   m_configObjects:
+    Unity.XR.Oculus.Settings: {fileID: 11400000, guid: 166e8332eb756e14a902af14b9131927, type: 2}
     com.unity.input.settings.actions: {fileID: -944628639613478452, guid: 35845fe01580c41289b024647b1d1c53, type: 3}
+    com.unity.xr.management.loader_settings: {fileID: 11400000, guid: 955dd30c503ee39418680a06640c0175, type: 2}
   m_UseUCBPForAssetBundles: 0

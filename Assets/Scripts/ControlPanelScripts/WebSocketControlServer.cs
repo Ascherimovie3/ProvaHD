@@ -13,6 +13,7 @@ public class WebSocketControlServer : MonoBehaviour
     [SerializeField] private MasksManager masksManager;
     [SerializeField] private VoiceManager voiceManager;
     [SerializeField] private FlashManager flashManager;
+    [SerializeField] private EmotionsController emotionsController;
 
     private SynchronizationContext unityContext;
 
@@ -22,7 +23,7 @@ public class WebSocketControlServer : MonoBehaviour
         unityContext = SynchronizationContext.Current;
 
         //wss = new WebSocketServer(System.Net.IPAddress.Any, 8080);
-        wss = new WebSocketServer(System.Net.IPAddress.Loopback, 8080);
+        wss = new WebSocketServer(System.Net.IPAddress.Any, 8080);
 
         wss.AddWebSocketService<ControlBehavior>("/", behavior =>
         {
@@ -61,6 +62,17 @@ public class WebSocketControlServer : MonoBehaviour
                 ? (System.Action<bool>)flashManager.SetFlashEnabledFromNetwork
                 : null;
 
+            if (emotionsController != null)
+            {
+                behavior.OnCalmChanged  = emotionsController.SetCalmFromNetwork;
+                behavior.OnFearChanged  = emotionsController.SetFearFromNetwork;
+                behavior.OnAngerChanged = emotionsController.SetAngerFromNetwork;
+                Debug.Log("[WebSocketControlServer] EmotionsController collegato");
+            }
+            else
+            {
+                Debug.LogWarning("[WebSocketControlServer] EmotionsController NON assegnato in Inspector");
+            }
         });
 
         wss.Start();

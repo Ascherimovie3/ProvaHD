@@ -1601,6 +1601,7 @@ MonoBehaviour:
   calmSlider: {fileID: 1308035295}
   fearSlider: {fileID: 1860497963}
   angerSlider: {fileID: 2042376659}
+  lerpSpeed: 1
 --- !u!4 &97640643
 Transform:
   m_ObjectHideFlags: 0
@@ -31732,6 +31733,7 @@ MonoBehaviour:
   masksManager: {fileID: 464745572}
   voiceManager: {fileID: 2117126038}
   flashManager: {fileID: 102570564}
+  emotionsController: {fileID: 97640642}
 --- !u!4 &1520223518 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 1030978861, guid: abc00000000014312392237194260807, type: 3}
